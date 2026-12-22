@@ -246,8 +246,9 @@
         <div class="texture-wrapper" id="gridTitle">
             <h2>SD CARD STATUSES</h2>
         </div>
-        
-      <div class="texture-wrapper" id="gridTitle">
+    </div>
+    <div class="card-grid" id="cardGrid2">
+        <div class="texture-wrapper" id="gridTitle">
             <h2>MICROCONTROLLERS</h2>
         </div>
     </div>
@@ -269,6 +270,7 @@
 </body>
 <script>
     const cardGrid = document.getElementById('cardGrid');
+    const cardGrid2 = document.getElementById('cardGrid2');
     const cardNames = ['Card 1', 'Card 2', 'Card 3', 'Card 4', 'Card 5', 'Card 6'];
     const sdCards = {
         'og pi': {'name': 'og pi', 'status': 'unchecked'},
@@ -278,6 +280,9 @@
     };
     const sdCardNames = Object.keys(sdCards);
     const sdCardsLen = Object.keys(sdCards).length;
+    const microcontrollers = {
+        'rp2040.1': {'name': 'rp2040.1', 'brand': 'seeed', 'series': 'xiao', 'type': 'rp2040', 'status': 'Christmas village church lighting'}
+    };
     /* for (let i = 0; i < cardNames.length; i++) {
         const card = document.createElement('div');
         const topTab = document.createElement('div');

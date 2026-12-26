@@ -288,8 +288,7 @@
     Object.values(microcontrollers).forEach(mc => {
         mcNames.push(mc.name);
     });
-    console.log(mcNames);
-
+    
     /* for (let i = 0; i < cardNames.length; i++) {
         const card = document.createElement('div');
         const topTab = document.createElement('div');
@@ -310,7 +309,8 @@
         card.appendChild(mainTab);
         cardGrid.appendChild(card);
     } */
-   for (let i = 0; i < sdCardsLen; i++) {
+   
+    for (let i = 0; i < sdCardsLen; i++) {
         const card = document.createElement('div');
         const topTab = document.createElement('div');
         const mainTab = document.createElement('div');
@@ -323,6 +323,21 @@
         card.appendChild(topTab);
         card.appendChild(mainTab);
         cardGrid.appendChild(card);
+    }
+
+    for (let i = 0; i < Object.keys(microcontrollers).length; i++) {
+        const card = document.createElement('div');
+        const topTab = document.createElement('div');
+        const mainTab = document.createElement('div');
+        const topTabText = document.createElement('span');
+        card.classList.add('card');
+        topTab.classList.add('top-tab', 'tab');
+        mainTab.classList.add('main-tab', 'tab');
+        topTab.innerHTML = `<h4>${mcNames[i]}</h4>`;
+        mainTab.innerHTML = `<p>Status: ${microcontrollers[mcNames[i]].status}</p>`;
+        card.appendChild(topTab);
+        card.appendChild(mainTab);
+        cardGrid2.appendChild(card);
     }
 </script>
 </html>

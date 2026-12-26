@@ -272,6 +272,7 @@
     const cardGrid = document.getElementById('cardGrid');
     const cardGrid2 = document.getElementById('cardGrid2');
     const cardNames = ['Card 1', 'Card 2', 'Card 3', 'Card 4', 'Card 5', 'Card 6'];
+    var mcNames = [];
     const sdCards = {
         'og pi': {'name': 'og pi', 'status': 'unchecked'},
         'pi os': {'name': 'pi os', 'status': 'active'},
@@ -285,8 +286,9 @@
         'esp32s3.1': {'name': 'esp32s3.1', 'brand': 'seeed', 'series': 'xiao', 'type': 'ESP32-S3', 'status': 'Idle'}
     };
     Object.values(microcontrollers).forEach(mc => {
-        console.log(mc.name);
+        mcNames.append(mc.name);
     });
+    console.log(mcNames);
 
     /* for (let i = 0; i < cardNames.length; i++) {
         const card = document.createElement('div');

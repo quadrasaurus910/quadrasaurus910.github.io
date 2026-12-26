@@ -284,6 +284,10 @@
         'rp2040.1': {'name': 'rp2040.1', 'brand': 'seeed', 'series': 'xiao', 'type': 'RP2040', 'status': 'Christmas village church lighting'},
         'esp32s3.1': {'name': 'esp32s3.1', 'brand': 'seeed', 'series': 'xiao', 'type': 'ESP32-S3', 'status': 'Idle'
     };
+    Object.values(microcontrollers).forEach(mc => {
+        console.log(mc.name);
+    });
+
     /* for (let i = 0; i < cardNames.length; i++) {
         const card = document.createElement('div');
         const topTab = document.createElement('div');

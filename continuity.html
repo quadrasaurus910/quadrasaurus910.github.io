@@ -123,6 +123,10 @@
             position: relative;
             z-index: 1;
         }
+        
+        .main-tab-text {
+            text-align: left;
+        }
 
         .card-grid {
             display: grid;
@@ -329,12 +333,15 @@
         const card = document.createElement('div');
         const topTab = document.createElement('div');
         const mainTab = document.createElement('div');
-        const topTabText = document.createElement('span');
+        /*const topTabText = document.createElement('span');*/
+        const mainTabText = document.createElement('div);
         card.classList.add('card');
         topTab.classList.add('top-tab', 'tab');
         mainTab.classList.add('main-tab', 'tab');
+        mainTabText.classList.add('main-tab-text');
         topTab.innerHTML = `<h4>${mcNames[i]}</h4>`;
-        mainTab.innerHTML = `<p>Status: ${microcontrollers[mcNames[i]].status}</p>`;
+        mainTab.appendChild(mainTabText);
+        mainTabText.innerHTML = `<p>Status: ${microcontrollers[mcNames[i]].status}</p>`;
         card.appendChild(topTab);
         card.appendChild(mainTab);
         cardGrid2.appendChild(card);

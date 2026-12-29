@@ -360,5 +360,66 @@
         card.appendChild(mainTab);
         cardGrid2.appendChild(card);
     }
+    
+    const microcontrollers = {
+    'rp2040.1': {
+        'name': 'rp2040.1',
+        'brand': 'seeed',
+        'series': 'xiao',
+        'type': 'RP2040',
+        'status': 'Christmas village church lighting'
+    },
+    'esp32s3.1': {
+        'name': 'esp32s3.1',
+        'brand': 'seeed',
+        'series': 'xiao',
+        'type': 'ESP32-S3',
+        'status': 'Idle'
+    }
+};
+
+const cardGrid2 = document.getElementById('cardGrid2'); // Ensure reference exists
+
+Object.values(microcontrollers).forEach((mc) => {
+    const card = document.createElement('div');
+    const topTab = document.createElement('div');
+    const mainTab = document.createElement('div');
+    const mainTabText = document.createElement('div');
+    const list = document.createElement('ul');
+
+    card.classList.add('card');
+    topTab.classList.add('top-tab', 'tab');
+    mainTab.classList.add('main-tab', 'tab');
+    mainTabText.classList.add('main-tab-text');
+    list.classList.add('mc-specs-list');
+
+    topTab.innerHTML = `<h4>${mc.name}</h4>`;
+
+    // Build key-value list items from the microcontroller object
+    Object.entries(mc).forEach(([key, value]) => {
+        if (key === 'name') return; // Already shown in topTab
+
+        const li = document.createElement('li');
+        const label = document.createElement('span');
+        const val = document.createElement('span');
+
+        label.classList.add('mc-key');
+        val.classList.add('mc-value');
+
+        label.textContent = `${key}: `;
+        val.textContent = value;
+
+        li.appendChild(label);
+        li.appendChild(val);
+        list.appendChild(li);
+    });
+
+    mainTabText.appendChild(list);
+    mainTab.appendChild(mainTabText);
+    card.appendChild(topTab);
+    card.appendChild(mainTab);
+    cardGrid2.appendChild(card);
+});
+
 </script>
 </html>

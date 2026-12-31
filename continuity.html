@@ -140,7 +140,7 @@
             padding: 20px;
         }
 
-        #gridTitle {
+        .gridTitle {
             grid-column: 1 / -1; /* Span all columns */
             text-align: center;
             margin-bottom: 20px;
@@ -159,6 +159,52 @@
             background-size: cover;
             background-position: center; */
         }
+        
+        /* Continuous texture on the top-tab heading text */
+.top-tab h4,
+#top-tab-text {
+    background: url('IMG_0351.jpeg') center / cover fixed;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Remove default markers so we can texture custom bullets seamlessly */
+.mc-specs-list {
+    list-style: none;
+    padding-left: 0;
+    margin: 0;
+}
+
+.mc-key {
+    text-transform: capitalize;
+    opacity: 0.75;
+    font-weight: 600;
+}
+
+.mc-value {
+    word-break: break-word;
+}
+
+
+.mc-specs-list li {
+    position: relative;
+    padding-left: 1.15em; /* Room for the textured bullet */
+}
+
+/* Continuous texture on the bullet glyph itself */
+.mc-specs-list li::before {
+    content: "▪"; /* Swap for "•", "▸", or "◆" as preferred */
+    position: absolute;
+    left: 0;
+    top: 0;
+    background: url('IMG_0351.jpeg') center / cover fixed;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+}
 
         /* ==========================================
            CONCEPT 2: NOTCHED CORNER + FLOATING TRIANGLE
@@ -251,12 +297,12 @@
     </div>
 
     <div class="card-grid" id="cardGrid">
-        <div class="texture-wrapper" id="gridTitle">
+        <div class="texture-wrapper grid-title" id="gridTitle1">
             <h2>SD CARD STATUSES</h2>
         </div>
     </div>
     <div class="card-grid" id="cardGrid2">
-        <div class="texture-wrapper" id="gridTitle">
+        <div class="texture-wrapper grid-title" id="gridTitle2">
             <h2>MICROCONTROLLERS</h2>
         </div>
     </div>
